@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="WardDesk is a privacy-first AI first-responder for IT problems in clinics, wards and small offices.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>WardDesk | IT first-responder for clinics and wards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+  <div class="top"><div class="brand"><img src="assets/logo.svg" alt="WardDesk logo" width="42" height="42"><span class="name">WardDesk</span></div><button class="btn alt" id="th" aria-label="Switch between light and dark theme">Switch theme</button></div>
+  <div class="hero"><div>
+  <h1>Tell WardDesk what broke. It tells you what to do first and who to call.</h1>
+  <p class="sub">An IT first-responder for clinics, wards and small offices with no IT team on site. It triages the problem, protects personal data, and hands the right issues to the right person.</p>
+  <div class="legend"><span><i style="background:#C62828"></i>P1 respond now</span><span><i style="background:#E65100"></i>P2 within 15 minutes</span><span><i style="background:#F2B705"></i>P3 within 1 hour</span><span><i style="background:#2E7D32"></i>P4 same working day</span></div></div>
+  <div class="art"><img src="assets/hero.svg" alt="Illustration: an IT support engineer with a headset flags a ward problem while a doctor stands in front of a hospital" width="400" height="250"></div></div>
+</header>
+<section class="metrics" id="metrics"></section>
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-t="0">Triage</button>
+  <button role="tab" aria-selected="false" data-t="1">Ticket log</button>
+  <button role="tab" aria-selected="false" data-t="2">Impact estimator</button>
+  <button role="tab" aria-selected="false" data-t="3">About and pilot</button>
+</nav>
+
+<section id="t0">
+  <div class="warn">This is a public prototype. Do not enter real patient data. Nothing you type leaves this page or is saved after you close it.</div>
+  <label for="issue">What is the problem?</label>
+  <textarea id="issue" placeholder="Describe it in plain language, for example: the printer in room 3 shows offline."></textarea>
+  <div id="live" class="small" aria-live="polite" style="min-height:1.5em;margin-top:.4rem"></div>
+  <label for="loc">Where is it?</label>
+  <input type="text" id="loc" placeholder="Ward, room or department">
+  <div class="row"><button class="btn" id="go">Run triage</button></div>
+  <p class="small">Try an example:</p>
+  <div class="row" id="ex"></div>
+  <div id="out"></div>
+</section>
+
+<section id="t1" hidden>
+  <h2>Ticket log</h2>
+  <div class="row" id="flt"><button class="btn alt on" data-f="all">All</button><button class="btn alt" data-f="urgent">Urgent</button><button class="btn alt" data-f="open">Not resolved</button></div>
+  <div id="log"></div>
+  <div class="row"><button class="btn alt" id="clr">Clear log</button></div>
+</section>
+
+<section id="t2" hidden>
+  <h2>Impact estimator</h2>
+  <p>Enter your own numbers to see what a pilot could save.</p>
+  <div class="cols">
+    <div><label for="tk">IT tickets per week</label><input type="number" id="tk" value="40" min="1">
+    <label for="mn">Average IT minutes per ticket</label><input type="number" id="mn" value="20" min="1"></div>
+    <div><label for="sh">Share handled or pre-triaged without a technician: <b id="shv">30</b>%</label><input type="range" id="sh" value="30" min="0" max="100" style="width:100%">
+    <label for="rt">IT staff cost per hour (RM)</label><input type="number" id="rt" value="35" min="1"></div>
+  </div>
+  <div class="metrics" id="im" style="margin-top:1rem"></div>
+  <div id="bars"></div>
+  <p class="small">Illustrative only. Every input is your assumption, not a measured result. Replace the defaults with data from a pilot.</p>
+</section>
+
+<section id="t3" hidden>
+  <h2>The problem</h2>
+  <p>Small clinics and wards rarely have IT staff on site. A frozen screen or a dead label printer waits for whoever knows a little about computers, and the issues that are truly urgent look the same as the rest.</p>
+  <h2>How WardDesk helps</h2>
+  <ol><li>Staff describe the problem in plain language.</li><li>WardDesk removes personal data, finds the matching playbook and sets a severity.</li><li>Staff get safe first steps, and IT gets a clean handover note.</li></ol>
+  <h2>What the prototype does, and what comes next</h2>
+  <div class="scroll"><table>
+    <tr><th>Stage</th><th>What it covers</th></tr>
+    <tr><td>Now</td><td>Rule-based triage with ten playbooks, personal data redaction, ticket log, impact estimator</td></tr>
+    <tr><td>Next</td><td>Optional local language model for free-text understanding, so data stays on site</td></tr>
+    <tr><td>Pilot-ready</td><td>User accounts, audit trail, hospital system integration and security review</td></tr>
+  </table></div>
+  <h2>Pilot offer</h2>
+  <p>Looking for three pilot sites in Malaysia: clinics, wards or small offices. Founder: Luqo (Muhamad Luqman bin Ismail).</p>
+  <p class="small">WardDesk v0.2 prototype. Not a medical device. It supports IT only and never overrides clinical protocols.</p>
+</section>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
